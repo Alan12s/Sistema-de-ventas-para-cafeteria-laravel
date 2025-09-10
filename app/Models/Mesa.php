@@ -11,39 +11,88 @@ class Mesa extends Model
     
     protected $table = 'mesas';
     
-    protected $fillable = ['nombre', 'activa'];
+    protected $fillable = [
+        'numero',      // CAMBIAR de 'nombre' a 'numero' según migración
+        'capacidad',   // AGREGAR según migración
+        'activa',
+        'estado'       // AGREGAR según migración
+    ];
 
     protected $casts = [
+        'numero' => 'integer',
+        'capacidad' => 'integer',
         'activa' => 'boolean'
     ];
 
-    // Relación con ventas (existente)
+    // Relación con ventas (ya existía)
     public function ventas()
     {
         return $this->hasMany(Venta::class);
     }
 
-    // Relación con tickets
+    // Relación con tickets (ya existía)
     public function tickets()
     {
         return $this->hasMany(Ticket::class);
     }
 
-    // Relación con tickets activos
-    public function ticketsActivos()
+    // MODIFICAR relación con tickets activos
+    public function ticketsAbiertos()
     {
-        return $this->hasMany(Ticket::class)->where('estado', 'activo');
+        return $this->hasMany(Ticket::class)->where('estado', 'abierto');
     }
 
-    // Verificar si la mesa tiene tickets activos
-    public function tieneTicketActivo()
+    // AGREGAR relación con ticket abierto (singular)
+    public function ticketAbierto()
     {
-        return $this->ticketsActivos()->exists();
+        return $this->hasOne(Ticket::class)->where('estado', 'abierto');
     }
 
-    // Obtener el ticket activo de la mesa
-    public function ticketActivo()
+    // MODIFICAR método para verificar tickets activos
+    public function tieneTicketAbierto()
     {
-        return $this->ticketsActivos()->first();
+        return $this->ticketsAbiertos()->exists();
+    }
+
+    // MODIFICAR método para obtener ticket activo
+    public function ticketAbiertoActual()
+    {
+        return $this->ticketsAbiertos()->first();
+    }
+
+    // AGREGAR scopes
+    public function scopeActivas($query)
+    {
+        return $query->where('activa', true);
+    }
+
+    public function scopeLibres($query)
+    {
+        return $query->where('estado', 'libre')->where('activa', true);
+    }
+
+    public function scopeOcupadas($query)
+    {
+        return $query->where('estado', 'ocupada');
+    }
+
+    // AGREGAR accessors
+    public function getEstadoColorAttribute()
+    {
+        switch ($this->estado) {
+            case 'libre':
+                return 'success';
+            case 'ocupada':
+                return 'danger';
+            case 'reservada':
+                return 'warning';
+            default:
+                return 'secondary';
+        }
+    }
+
+    public function getTieneTicketAbiertoAttribute()
+    {
+        return $this->tickets()->where('estado', 'abierto')->exists();
     }
 }

@@ -30,12 +30,19 @@ class ProductoController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'codigo_barras' => 'nullable|string|unique:productos,codigo_barras|max:255',
             'nombre' => 'required|string|max:255',
+            'descripcion' => 'nullable|string',
             'precio' => 'required|numeric|min:0',
-            'stock' => 'required|integer|min:0'
+            'stock' => 'required|integer|min:0',
+            'stock_minimo' => 'required|integer|min:1',
+            'activo' => 'boolean'
         ]);
 
-        Producto::create($request->all());
+        $data = $request->all();
+        $data['activo'] = $request->has('activo');
+
+        Producto::create($data);
 
         return redirect()->route('productos.index')->with('success', 'Producto creado correctamente.');
     }
@@ -54,12 +61,19 @@ class ProductoController extends Controller
     public function update(Request $request, Producto $producto)
     {
         $request->validate([
+            'codigo_barras' => 'nullable|string|unique:productos,codigo_barras,' . $producto->id . '|max:255',
             'nombre' => 'required|string|max:255',
+            'descripcion' => 'nullable|string',
             'precio' => 'required|numeric|min:0',
-            'stock' => 'required|integer|min:0'
+            'stock' => 'required|integer|min:0',
+            'stock_minimo' => 'required|integer|min:1',
+            'activo' => 'boolean'
         ]);
 
-        $producto->update($request->all());
+        $data = $request->all();
+        $data['activo'] = $request->has('activo');
+
+        $producto->update($data);
 
         return redirect()->route('productos.index')->with('success', 'Producto actualizado correctamente.');
     }
@@ -74,10 +88,25 @@ class ProductoController extends Controller
     }
 
     /**
-     * Mostrar un producto individual (opcional).
+     * Mostrar un producto individual.
      */
     public function show(Producto $producto)
     {
         return view('productos.show', compact('producto'));
+    }
+
+    /**
+     * Buscar producto por código de barras (para futuras funcionalidades)
+     */
+    public function buscarPorCodigo(Request $request)
+    {
+        $codigo = $request->get('codigo');
+        $producto = Producto::where('codigo_barras', $codigo)->activos()->first();
+        
+        if ($producto) {
+            return response()->json($producto);
+        }
+        
+        return response()->json(['error' => 'Producto no encontrado'], 404);
     }
 }

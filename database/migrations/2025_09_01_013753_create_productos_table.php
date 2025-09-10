@@ -7,27 +7,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('productos', function (Blueprint $table) {
             $table->id();
-            $table->string('codigo_barras')->unique()->nullable(); // Código de barras
+            $table->string('codigo_barras')->unique()->nullable();
             $table->string('nombre');
-            $table->text('descripcion')->nullable(); // Descripción del producto
+            $table->text('descripcion')->nullable();
             $table->decimal('precio', 10, 2);
             $table->integer('stock')->default(0);
-            $table->integer('stock_minimo')->default(5); // Alerta de stock bajo
-            $table->boolean('activo')->default(true); // Producto activo/inactivo
+            $table->integer('stock_minimo')->default(5);
+            $table->boolean('activo')->default(true);
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('productos');

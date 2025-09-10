@@ -7,19 +7,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
-            $table->string('numero_ticket')->unique(); // Número único del ticket
-            $table->foreignId('mesa_id')->nullable()->constrained('mesas')->onDelete('set null'); // NULL para ventas para llevar
+            $table->string('numero_ticket')->unique();
+            $table->foreignId('mesa_id')->nullable()->constrained('mesas')->onDelete('set null');
             $table->enum('tipo_venta', ['mesa', 'para_llevar'])->default('mesa');
             $table->decimal('subtotal', 10, 2)->default(0);
-            $table->decimal('propina', 10, 2)->default(0); // Propina agregada
-            $table->decimal('total', 10, 2)->default(0); // Subtotal + propina
+            $table->decimal('propina', 10, 2)->default(0);
+            $table->decimal('total', 10, 2)->default(0);
             $table->decimal('pago_efectivo', 10, 2)->default(0);
             $table->decimal('pago_tarjeta', 10, 2)->default(0);
             $table->enum('estado', ['abierto', 'cerrado', 'anulado'])->default('abierto');
@@ -28,9 +25,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('tickets');

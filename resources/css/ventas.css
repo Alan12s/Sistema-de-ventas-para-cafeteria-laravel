@@ -1,0 +1,310 @@
+/* Estilos adicionales para el módulo de ventas */
+/* Agregar a resources/css/ventas.css */
+
+/* Buscador de productos */
+.producto-busqueda {
+    position: relative;
+}
+
+.producto-busqueda .list-group {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+.list-group-item.active {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Tabla de productos en venta */
+.tabla-productos-venta {
+    min-height: 200px;
+}
+
+.tabla-productos-venta tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Controles de cantidad */
+.input-group-cantidad {
+    width: 120px;
+}
+
+.input-group-cantidad .form-control {
+    text-align: center;
+    padding: 0.25rem 0.5rem;
+}
+
+.input-group-cantidad .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Panel de pago */
+.panel-pago {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.panel-pago .card-header {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    border-bottom: none;
+}
+
+/* Totales destacados */
+.total-destacado {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.subtotal-display {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+
+/* Botones de forma de pago */
+.btn-group .btn-check:checked + .btn {
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Información de cambio */
+.cambio-info {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid #c3e6cb;
+}
+
+/* Estadísticas en index */
+.card-estadistica {
+    transition: transform 0.2s;
+}
+
+.card-estadistica:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.estadistica-icono {
+    opacity: 0.8;
+}
+
+/* Estados de venta */
+.badge-estado {
+    font-size: 0.85rem;
+}
+
+/* Tabla de ventas responsiva */
+.tabla-ventas {
+    font-size: 0.9rem;
+}
+
+.tabla-ventas td {
+    vertical-align: middle;
+    padding: 0.75rem 0.5rem;
+}
+
+.tabla-ventas .producto-mini {
+    max-width: 200px;
+    overflow: hidden;
+}
+
+/* Ticket de impresión */
+@media print {
+    .ticket-impresion {
+        width: 58mm;
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+        line-height: 1.2;
+    }
+    
+    .ticket-impresion .centro {
+        text-align: center;
+    }
+    
+    .ticket-impresion .derecha {
+        text-align: right;
+    }
+    
+    .ticket-impresion .linea {
+        border-bottom: 1px dashed #000;
+        margin: 5px 0;
+    }
+    
+    .ticket-impresion .producto {
+        margin-bottom: 3px;
+    }
+}
+
+/* Animaciones */
+.producto-agregado {
+    animation: pulso 0.3s ease-in-out;
+}
+
+@keyframes pulso {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.alerta-stock {
+    animation: parpadeo 1s infinite;
+}
+
+@keyframes parpadeo {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.5; }
+}
+
+/* Mejoras responsive */
+@media (max-width: 768px) {
+    .tabla-ventas {
+        font-size: 0.8rem;
+    }
+    
+    .btn-group .btn {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .card-estadistica h4 {
+        font-size: 1.5rem;
+    }
+    
+    .panel-pago {
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .tabla-productos-venta .btn-group {
+        flex-direction: column;
+    }
+    
+    .input-group-cantidad {
+        width: 100%;
+    }
+}
+
+/* Estados de validación */
+.form-control.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control.is-valid {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+/* Loading spinner personalizado */
+.spinner-venta {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Tooltip personalizado */
+.tooltip-stock {
+    position: relative;
+    cursor: help;
+}
+
+.tooltip-stock::before {
+    content: attr(data-stock);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+}
+
+.tooltip-stock:hover::before {
+    opacity: 1;
+}
+
+/* Accesibilidad */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus visible para navegación con teclado */
+.btn:focus-visible,
+.form-control:focus-visible,
+.list-group-item:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Transiciones suaves */
+.btn, .card, .list-group-item, .form-control {
+    transition: all 0.15s ease-in-out;
+}
+
+/* Estado disabled mejorado */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Scrollbar personalizado para resultados de búsqueda */
+.list-group {
+    scrollbar-width: thin;
+    scrollbar-color: #007bff #f1f1f1;
+}
+
+.list-group::-webkit-scrollbar {
+    width: 6px;
+}
+
+.list-group::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.list-group::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 3px;
+}
+
+.list-group::-webkit-scrollbar-thumb:hover {
+    background: #0056b3;
+}
